@@ -629,7 +629,7 @@ func generateWindowsFiles(name, output, version, company string) error {
 		// repository root dir does not contain icon.ico file
 		iconPath = filepath.Join(rootPath, "icon.ico")
 		if _, err := os.Stat(iconPath); err != nil {
-			iconPath := filepath.Join(rootPath, "assets", "icon.ico")
+			iconPath = filepath.Join(rootPath, "assets", "icon.ico")
 			if _, err := os.Stat(iconPath); err != nil {
 				iconPath = filepath.Join(rootPath, "scripts", "gen", "icon.ico")
 			}
