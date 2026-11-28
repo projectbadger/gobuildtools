@@ -6,7 +6,7 @@ Helper functions for building Golang applications.
 
 Add to a project with:
 ```shell
-go get -tool github.com/projectbadger/gobuildtools@v0.0.1
+go get -tool github.com/projectbadger/gobuildtools@latest
 ```
 
 This adds the tools to go.mod as a golang tool, so that it can be run as:
