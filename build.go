@@ -359,6 +359,13 @@ func buildOne(goos, goarch, name, buildPath, output string) error {
 	if err != nil {
 		slog.Debug("build log", "goos", goos, "goarch", goarch, "ldflags", ldflags, "output", output, "buildPath", buildPath, "stdout", string(out), "command", cmdString)
 	}
+	if goos == "windows" {
+		// Remove windows files
+		if err := os.Remove(filepath.Join(outPath, "resource.syso")); err != nil {
+			slog.Error("error removing resource.syso")
+			return err
+		}
+	}
 	return err
 }
 
@@ -671,10 +678,10 @@ func generateWindowsFiles(name, output, version, company string) error {
 		return err
 	}
 
-	if err := os.Remove(filepath.Join(output, "resource.syso")); err != nil {
-		slog.Error("error removing resource.syso")
-		return err
-	}
+	// if err := os.Remove(filepath.Join(output, "resource.syso")); err != nil {
+	// 	slog.Error("error removing resource.syso")
+	// 	return err
+	// }
 
 	return nil
 }
