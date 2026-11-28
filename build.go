@@ -309,8 +309,8 @@ func buildOne(goos, goarch, name, buildPath, output string) error {
 	outPath := output
 
 	if !outStat.IsDir() {
+		// output is path to the built file
 		// Get file name
-		// outName = filepath.Base(buildPath)
 		outName = filepath.Base(output)
 		outPath = filepath.Dir(output)
 	} else {
@@ -361,8 +361,10 @@ func buildOne(goos, goarch, name, buildPath, output string) error {
 	}
 	if goos == "windows" {
 		// Remove windows files
-		if err := os.Remove(filepath.Join(outPath, "resource.syso")); err != nil {
-			slog.Error("error removing resource.syso", "error", err, "path", filepath.Join(outPath, "resource.syso"))
+		if err := os.Remove(filepath.Join(filepath.Dir(output),
+			"resource.syso",
+		)); err != nil {
+			slog.Error("error removing resource.syso", "error", err, "path", filepath.Join(filepath.Dir(output), "resource.syso"))
 			return err
 		}
 	}
@@ -677,11 +679,6 @@ func generateWindowsFiles(name, output, version, company string) error {
 		slog.Error("error removing manifest")
 		return err
 	}
-
-	// if err := os.Remove(filepath.Join(output, "resource.syso")); err != nil {
-	// 	slog.Error("error removing resource.syso")
-	// 	return err
-	// }
 
 	return nil
 }
