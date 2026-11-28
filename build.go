@@ -362,7 +362,7 @@ func buildOne(goos, goarch, name, buildPath, output string) error {
 	if goos == "windows" {
 		// Remove windows files
 		if err := os.Remove(filepath.Join(outPath, "resource.syso")); err != nil {
-			slog.Error("error removing resource.syso")
+			slog.Error("error removing resource.syso", "error", err, "path", filepath.Join(outPath, "resource.syso"))
 			return err
 		}
 	}
@@ -664,7 +664,7 @@ func generateWindowsFiles(name, output, version, company string) error {
 		slog.Error("error running goversioninfo", "error", err)
 		return err
 	}
-	slog.Debug("removing generated windows files", "manifest", filePathManifest, "versioninfo", filePathVersionInfo, "resource.syso", filepath.Join(output, "resource.syso"))
+	slog.Debug("removing generated windows files", "manifest", filePathManifest, "versioninfo", filePathVersionInfo)
 	if err := os.Remove(filePathVersionInfo); err != nil {
 		slog.Error("error removing version info")
 		return err
