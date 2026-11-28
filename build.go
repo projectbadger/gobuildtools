@@ -616,7 +616,7 @@ func generateWindowsFiles(name, output, version, company string) error {
 		}
 	}
 	filePathVersionInfo := filepath.Join(output, "versioninfo.json")
-	filePathManifest := filepath.Join(output, name+".exe.manifest")
+	filePathManifest := filepath.Join(output, name+".manifest")
 	if err = generateVersionInfo(version, filePathVersionInfo, company, name); err != nil {
 		return err
 	}
@@ -624,9 +624,10 @@ func generateWindowsFiles(name, output, version, company string) error {
 		return err
 	}
 
+	iconPath := filepath.Join(output, "icon.ico")
 	if _, err := os.Stat(filepath.Join(output, "icon.ico")); err != nil {
 		// repository root dir does not contain icon.ico file
-		iconPath := filepath.Join(rootPath, "icon.ico")
+		iconPath = filepath.Join(rootPath, "icon.ico")
 		if _, err := os.Stat(iconPath); err != nil {
 			iconPath := filepath.Join(rootPath, "assets", "icon.ico")
 			if _, err := os.Stat(iconPath); err != nil {
@@ -638,11 +639,13 @@ func generateWindowsFiles(name, output, version, company string) error {
 			iconPath = *flagWindowsIconPath
 		}
 
+		slog.Debug("Reading icon.ico data", "filepath", iconPath)
 		iconData, err := os.ReadFile(iconPath)
 		if err != nil {
 			return err
 		}
 		// Write data to dst
+		slog.Debug("Writing icon.ico data to output dir", "filepath", filepath.Join(output, "icon.ico"))
 		err = os.WriteFile(filepath.Join(output, "icon.ico"), iconData, 0644)
 		if err != nil {
 			return err
