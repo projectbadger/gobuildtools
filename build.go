@@ -281,7 +281,7 @@ func runBuild() error {
 			}
 			err := buildOne(goos, goarch, name, buildPath, output)
 			if err != nil {
-				slog.Error("error building output", "command", "buildOne", "goos", goos, "goarch", goarch, "name", name, "buildPath", buildPath, "output", output)
+				slog.Error("error building output", "command", "buildOne", "goos", goos, "goarch", goarch, "name", name, "buildPath", buildPath, "output", output, "error", err)
 			}
 		}
 	}
@@ -357,7 +357,7 @@ func buildOne(goos, goarch, name, buildPath, output string) error {
 	cmd.Env = env
 	out, err := cmd.Output()
 	if err != nil {
-		slog.Debug("build log", "goos", goos, "goarch", goarch, "ldflags", ldflags, "output", output, "buildPath", buildPath, "stdout", string(out), "command", cmdString)
+		slog.Debug("build log", "goos", goos, "goarch", goarch, "ldflags", ldflags, "output", output, "buildPath", buildPath, "stdout", string(out), "command", cmdString, "error", err)
 	}
 	if goos == "windows" {
 		// Remove windows files
